@@ -10,13 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExperimentsMermaidSvgRouteImport } from './routes/experiments.mermaid-svg'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
-import { Route as ExperimentsMermaidSvgRouteImport } from './routes/experiments.mermaid-svg'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperimentsMermaidSvgRoute = ExperimentsMermaidSvgRouteImport.update({
+  id: '/experiments/mermaid-svg',
+  path: '/experiments/mermaid-svg',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsIndexRoute = PostsIndexRouteImport.update({
@@ -27,11 +32,6 @@ const PostsIndexRoute = PostsIndexRouteImport.update({
 const PostsSlugRoute = PostsSlugRouteImport.update({
   id: '/posts/$slug',
   path: '/posts/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperimentsMermaidSvgRoute = ExperimentsMermaidSvgRouteImport.update({
-  id: '/experiments/mermaid-svg',
-  path: '/experiments/mermaid-svg',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -78,6 +78,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experiments/mermaid-svg': {
+      id: '/experiments/mermaid-svg'
+      path: '/experiments/mermaid-svg'
+      fullPath: '/experiments/mermaid-svg'
+      preLoaderRoute: typeof ExperimentsMermaidSvgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/posts/': {
       id: '/posts/'
       path: '/posts'
@@ -90,13 +97,6 @@ declare module '@tanstack/react-router' {
       path: '/posts/$slug'
       fullPath: '/posts/$slug'
       preLoaderRoute: typeof PostsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experiments/mermaid-svg': {
-      id: '/experiments/mermaid-svg'
-      path: '/experiments/mermaid-svg'
-      fullPath: '/experiments/mermaid-svg'
-      preLoaderRoute: typeof ExperimentsMermaidSvgRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
