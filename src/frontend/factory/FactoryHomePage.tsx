@@ -132,10 +132,10 @@ export default function FactoryHomePage() {
       <header className={styles.bar}>
         <Link to="/" className={styles.brand} aria-label="krasnoperov.me">krasnoperov<span>.me</span></Link>
         <nav className={styles.nav} aria-label="Elsewhere">
-          <Link to="/posts" className={styles.navLink}>notes</Link>
-          <a href={REPO} className={styles.navLink} rel="noreferrer">patchrelay</a>
-          <a href="https://github.com/krasnoperov" className={styles.navLink} rel="noreferrer">github</a>
-          <a href="https://x.com/snejink" className={styles.navLink} rel="noreferrer">x</a>
+          <Link to="/posts" className={styles.navLink} data-kras-cta="nav_notes">notes</Link>
+          <a href={REPO} className={styles.navLink} rel="noreferrer" data-kras-cta="nav_patchrelay">patchrelay</a>
+          <a href="https://github.com/krasnoperov" className={styles.navLink} rel="noreferrer" data-kras-cta="nav_github">github</a>
+          <a href="https://x.com/snejink" className={styles.navLink} rel="noreferrer" data-kras-cta="nav_x">x</a>
         </nav>
       </header>
 
@@ -221,10 +221,10 @@ export default function FactoryHomePage() {
       <footer className={styles.footer}>
         <span>Aleksei Krasnoperov</span>
         <span className={styles.footerLinks}>
-          <Link to="/posts" className={styles.link}>notes</Link>
-          <a href={REPO} className={styles.link} rel="noreferrer">patchrelay</a>
-          <a href="https://fellowmakers.app/people/snejink" className={styles.link} rel="noreferrer">fellowmakers</a>
-          <a href="/feed.xml" className={styles.link}>rss</a>
+          <Link to="/posts" className={styles.link} data-kras-cta="footer_notes">notes</Link>
+          <a href={REPO} className={styles.link} rel="noreferrer" data-kras-cta="footer_patchrelay">patchrelay</a>
+          <a href="https://fellowmakers.app/people/snejink" className={styles.link} rel="noreferrer" data-kras-cta="footer_fellowmakers">fellowmakers</a>
+          <a href="/feed.xml" className={styles.link} data-kras-cta="footer_rss">rss</a>
         </span>
       </footer>
     </div>

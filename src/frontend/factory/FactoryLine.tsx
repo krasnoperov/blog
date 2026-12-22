@@ -26,6 +26,7 @@ const MONTHS: Array<{ month: string; mine: number; patchrelay: number; sessions:
 ];
 
 interface Product {
+  slug: string;
   name: string;
   href: string;
   host: string;
@@ -36,15 +37,15 @@ interface Product {
 }
 
 const PRODUCTS: Product[] = [
-  { name: 'UserTold', href: 'https://usertold.ai', host: 'usertold.ai', line: 'Voice interviews with your real users, inside your product.', merged: '1,565', status: 'live' },
-  { name: 'MakeFX', href: 'https://makefx.app', host: 'makefx.app', line: 'Images, video and audio made with your agent on one canvas.', merged: '290', status: 'live', note: 'rebuilt from Make Effects, 1,234 PRs' },
-  { name: 'Learn, Speak, Repeat', href: 'https://learnspeakrepeat.com', host: 'learnspeakrepeat.com', line: 'A Spanish notebook for speaking, not just understanding.', merged: '178', status: 'live', note: 'rebuilt from v1, 2,534 PRs' },
-  { name: 'Mi Granja', href: 'https://granja.learnspeakrepeat.com', host: 'granja.learnspeakrepeat.com', line: 'A cozy farm game for Spanish vocabulary.', merged: '35', status: 'live' },
-  { name: 'FellowMakers', href: 'https://fellowmakers.app', host: 'fellowmakers.app', line: 'A landscape of founders, drawn only from what they wrote themselves.', merged: '99', status: 'live' },
-  { name: 'Mafia Nights', href: 'https://mafia.elen.red', host: 'mafia.elen.red', line: 'A game-master app for Mafia and Werewolf nights.', merged: '194', status: 'live' },
-  { name: 'krasnoperov.me', href: '/', host: 'krasnoperov.me', line: 'This site, figure included.', merged: '73', status: 'live' },
-  { name: 'patchrelay', href: 'https://github.com/krasnoperov/patchrelay', host: 'github.com/krasnoperov/patchrelay', line: 'The factory itself: patchrelay, review-quill and merge-steward.', merged: '650', status: 'open source' },
-  { name: 'UserTold CLI', href: 'https://usertold.ai/docs/cli', host: 'usertold.ai/docs/cli', line: 'Review interview evidence and turn it into prioritized work.', merged: '11', status: 'open source' },
+  { slug: 'usertold', name: 'UserTold', href: 'https://usertold.ai', host: 'usertold.ai', line: 'Voice interviews with your real users, inside your product.', merged: '1,565', status: 'live' },
+  { slug: 'makefx', name: 'MakeFX', href: 'https://makefx.app', host: 'makefx.app', line: 'Images, video and audio made with your agent on one canvas.', merged: '290', status: 'live', note: 'rebuilt from Make Effects, 1,234 PRs' },
+  { slug: 'learnspeakrepeat', name: 'Learn, Speak, Repeat', href: 'https://learnspeakrepeat.com', host: 'learnspeakrepeat.com', line: 'A Spanish notebook for speaking, not just understanding.', merged: '178', status: 'live', note: 'rebuilt from v1, 2,534 PRs' },
+  { slug: 'mi_granja', name: 'Mi Granja', href: 'https://granja.learnspeakrepeat.com', host: 'granja.learnspeakrepeat.com', line: 'A cozy farm game for Spanish vocabulary.', merged: '35', status: 'live' },
+  { slug: 'fellowmakers', name: 'FellowMakers', href: 'https://fellowmakers.app', host: 'fellowmakers.app', line: 'A landscape of founders, drawn only from what they wrote themselves.', merged: '99', status: 'live' },
+  { slug: 'mafia_nights', name: 'Mafia Nights', href: 'https://mafia.elen.red', host: 'mafia.elen.red', line: 'A game-master app for Mafia and Werewolf nights.', merged: '194', status: 'live' },
+  { slug: 'krasnoperov_me', name: 'krasnoperov.me', href: '/', host: 'krasnoperov.me', line: 'This site, figure included.', merged: '73', status: 'live' },
+  { slug: 'patchrelay', name: 'patchrelay', href: 'https://github.com/krasnoperov/patchrelay', host: 'github.com/krasnoperov/patchrelay', line: 'The factory itself: patchrelay, review-quill and merge-steward.', merged: '650', status: 'open source' },
+  { slug: 'usertold_cli', name: 'UserTold CLI', href: 'https://usertold.ai/docs/cli', host: 'usertold.ai/docs/cli', line: 'Review interview evidence and turn it into prioritized work.', merged: '11', status: 'open source' },
 ];
 
 const SERIES = [
@@ -115,7 +116,7 @@ export function FactoryLine() {
         {PRODUCTS.map((product) => (
           <li key={product.name} className={styles.product}>
             <div className={styles.productHead}>
-              <a href={product.href} className={styles.productName} rel="noreferrer">{product.name}</a>
+              <a href={product.href} className={styles.productName} rel="noreferrer" data-kras-cta={`project_${product.slug}`}>{product.name}</a>
               <span className={styles.status}>{product.status}</span>
             </div>
             <p className={styles.line}>{product.line}</p>

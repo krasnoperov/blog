@@ -15,6 +15,17 @@ function Document({ children }: { children: ReactNode }) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.krasTrack=window.krasTrack||function(){(window.krasTrack.q=window.krasTrack.q||[]).push(arguments)};',
+          }}
+        />
+        <script
+          defer
+          src="https://analytics.krasnoperov.me/t.js"
+          data-project="blog"
+        />
         <HeadContent />
       </head>
       <body>
